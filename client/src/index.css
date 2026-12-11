@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-plum: #48243d;
+  --color-plum-deep: #32182b;
+  --color-lavender: #d9c8f0;
+  --color-peach: #ffb99d;
+  --color-cream: #fff8f0;
+  --color-blush: #f5dce5;
+  --color-ink: #25202a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff8f0;
+  color: #25202a;
+  font-family: var(--font-sans);
+}
+
+img {
+  max-width: 100%;
+}
+
+button, a, input, textarea, select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #48243d;
+  outline-offset: 3px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.65s ease both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgb(72 36 61 / 0.16);
+  background: white;
+  padding: 0.85rem 1rem;
+  color: #25202a;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field:focus {
+  border-color: #48243d;
+}

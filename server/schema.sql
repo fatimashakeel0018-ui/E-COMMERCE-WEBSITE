@@ -1,0 +1,42 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id VARCHAR(24) PRIMARY KEY,
+  user_id INT NULL,
+  customer_json JSON NOT NULL,
+  subtotal INT NOT NULL,
+  delivery INT NOT NULL,
+  total INT NOT NULL,
+  payment_method VARCHAR(32) NOT NULL,
+  estimated_delivery VARCHAR(80) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id VARCHAR(24) NOT NULL,
+  product_id VARCHAR(64) NOT NULL,
+  name VARCHAR(160) NOT NULL,
+  price INT NOT NULL,
+  quantity INT NOT NULL,
+  size VARCHAR(32) NULL,
+  color VARCHAR(64) NULL,
+  image VARCHAR(500) NOT NULL,
+  CONSTRAINT fk_items_order FOREIGN KEY (order_id) REFERENCES orders(id)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  subject VARCHAR(180) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
